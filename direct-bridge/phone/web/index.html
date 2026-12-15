@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>iPhone 触控连接</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header><h1 id="title">触控连接</h1><p id="mode-label">正在确认测试模式</p></header>
+    <div class="controls">
+      <button id="start" class="primary" disabled>等待连接</button>
+      <button id="release" disabled>释放全部</button>
+      <button id="stop" class="stop" disabled>停止</button>
+    </div>
+    <p id="message" role="status" aria-live="polite">正在确认测试模式；不会自动发送触控。</p>
+    <div class="stats">
+      <div><span>手机本地触点</span><strong id="local">0</strong><small>本地最多 <b id="local-max">0</b></small></div>
+      <div><span>Windows 确认</span><strong id="remote">未到达</strong><small id="remote-detail">等待真实 WM_TOUCH 回执</small></div>
+    </div>
+    <div id="pad" role="img" aria-label="多指触控区域，仅接收手指触屏">
+      <div class="pad-label">在这里按住、拖动、抬起<br><small>最多 10 指 · 不发送鼠标输入</small></div>
+      <svg id="points" aria-hidden="true"></svg>
+    </div>
+    <footer><span id="transport">未开始</span><span id="remaining"></span></footer>
+    <p id="note" class="note">手机计数不代表 Windows 已收到。切换后台、断连或停止后自动释放。</p>
+  </main>
+</body>
+</html>

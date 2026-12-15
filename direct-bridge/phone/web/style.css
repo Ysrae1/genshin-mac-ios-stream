@@ -1,0 +1,33 @@
+:root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, sans-serif; color: #182838; background: #f3f6fa; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: max(18px, env(safe-area-inset-top)) 18px max(16px, env(safe-area-inset-bottom)); }
+main { max-width: 760px; margin: auto; }
+h1 { margin: 0; font-size: 24px; letter-spacing: -.5px; }
+header p { margin: 6px 0 20px; color: #536575; font-size: 14px; }
+.controls { display: grid; grid-template-columns: 1.2fr 1fr .8fr; gap: 8px; }
+button { border: 0; border-radius: 0; min-height: 48px; font: inherit; font-weight: 650; background: #dee6ef; color: #182838; touch-action: manipulation; }
+button.primary { background: #165fd2; color: white; }
+button.stop { background: #b7363e; color: white; }
+button:disabled { opacity: .4; }
+button:focus-visible { outline: 3px solid #f0a600; outline-offset: 3px; }
+#message { min-height: 40px; font-size: 14px; line-height: 1.45; margin: 14px 0 10px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 16px; }
+.stats > div { display: flex; flex-direction: column; gap: 5px; }
+.stats span, .stats small { font-size: 12px; color: #536575; }
+.stats strong { font-size: 30px; font-weight: 650; line-height: 1.3; }
+#remote { font-size: 26px; }
+#pad { position: relative; height: clamp(250px, 45svh, 520px); background: #fff; border: 1px solid #bccbdb; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.pad-label { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #62788e; line-height: 1.8; pointer-events: none; }
+.pad-label small { font-size: 12px; }
+#points { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#points circle { fill: #1765d6; fill-opacity: .84; stroke: white; stroke-width: 2; }
+#points text { fill: white; font: 600 16px -apple-system, sans-serif; text-anchor: middle; dominant-baseline: central; }
+footer { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: #536575; margin: 12px 0; }
+.note { font-size: 12px; line-height: 1.55; color: #536575; margin: 0; }
+@media (prefers-color-scheme: dark) {
+  :root { color: #e5edf6; background: #111920; }
+  header p, .stats span, .stats small, footer, .note { color: #9eafbf; }
+  button { background: #334453; color: #e5edf6; }
+  #pad { background: #192731; border-color: #40596d; }
+  .pad-label { color: #90a7ba; }
+}
